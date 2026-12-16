@@ -14,14 +14,14 @@
     }
     #board {
       display: grid;
-      grid-template-columns: repeat(9, 45px);
-      grid-template-rows: repeat(9, 45px);
+      grid-template-columns: repeat(9, 55px);
+      grid-template-rows: repeat(9, 55px);
       border: 3px solid #222;
       background: #fff;
     }
     .cell {
-      width: 45px;
-      height: 45px;
+      width: 55px;
+      height: 55px;
       text-align: center;
       font-size: 20px;
       border: 1px solid #ccc;
@@ -192,7 +192,7 @@
     }
 
     function newGame() {
-      puzzle = generatePuzzle(60); // Adjust number of empty cells for difficulty
+      puzzle = generatePuzzle(55); // Adjust number of empty cells for difficulty
       renderBoard();
     }
 
