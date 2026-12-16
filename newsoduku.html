@@ -198,9 +198,7 @@ let startTime = 0;
             input.classList.add('prefilled');
           } else {
             input.classList.add('user-input');
-input.addEventListener('input', (e) => {
-    console.log("You typed:", e.target.value);
-});
+input.addEventListener('input', (e) => handleInput(e, r, c));
           }
           boardElement.appendChild(input);
         }
@@ -209,19 +207,31 @@ input.addEventListener('input', (e) => {
 
     // 5. Validate user entries against the solved board
     function handleInput(e, row, col) {
-      const val = e.target.value;
-      if (!/^(?:[1-9]|1[0-6])$/.test(val)) {
+    const val = e.target.value;
+
+    // Allow an empty cell
+    if (val === '') {
+        e.target.classList.remove('invalid');
+        return;
+    }
+
+    // Convert input to a number
+    const num = Number(val);
+
+    // Check that the input is between 1 and 16
+    if (!Number.isInteger(num) || num < 1 || num > 16) {
         e.target.value = '';
         e.target.classList.remove('invalid');
         return;
-      }
-
-      if (parseInt(val, 10) !== solution[row][col]) {
-        e.target.classList.add('invalid');
-      } else {
-        e.target.classList.remove('invalid');
-      }
     }
+
+    // Compare with the solution
+    if (num !== solution[row][col]) {
+        e.target.classList.add('invalid');
+    } else {
+        e.target.classList.remove('invalid');
+    }
+}
 
     function solveCurrentBoard() {
       const cells = document.querySelectorAll('.cell');
