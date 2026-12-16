@@ -182,15 +182,18 @@ let startTime = 0;
     }
 
     // 4. Render the 9x9 grid into the DOM
+ 
+    // 4. Render the 16x16 grid into the DOM
     function renderBoard() {
       boardElement.innerHTML = '';
       for (let r = 0; r < 16; r++) {
         for (let c = 0; c < 16; c++) {
           const input = document.createElement('input');
-          input.type = 'number';
+          input.type = 'text';
+          input.inputMode = 'numeric'; // Brings up number pad on mobile
           input.maxLength = 2;
           input.classList.add('cell');
-          if (r === 3 || r === 7 || r===11 ) input.classList.add('row-border');
+          if (r === 3 || r === 7 || r === 11) input.classList.add('row-border');
 
           if (puzzle[r][c] !== 0) {
             input.value = puzzle[r][c];
@@ -207,19 +210,29 @@ let startTime = 0;
 
     // 5. Validate user entries against the solved board
     function handleInput(e, row, col) {
-      const val = e.target.value;
-      if (!/^([1-9]|1[0-6])$/.test(val)) {
+      const val = e.target.value.trim();
+
+      // Allow empty box (when user deletes their entry)
+      if (val === '') {
+        e.target.classList.remove('invalid');
+        return;
+      }
+
+      // Check if it's strictly a whole number between 1 and 16
+      const num = Number(val);
+      if (!/^\d+$/.test(val) || num < 1 || num > 16) {
         e.target.value = '';
         e.target.classList.remove('invalid');
         return;
       }
 
-      if (parseInt(val, 10) !== solution[row][col]) {
+      if (num !== solution[row][col]) {
         e.target.classList.add('invalid');
       } else {
         e.target.classList.remove('invalid');
       }
     }
+
 
     function solveCurrentBoard() {
       const cells = document.querySelectorAll('.cell');
