@@ -188,7 +188,7 @@ let startTime = 0;
         for (let c = 0; c < 16; c++) {
           const input = document.createElement('input');
           input.type = 'text';
-          input.maxLength = 2;
+          input.maxLength = 1;
           input.classList.add('cell');
           if (r === 3 || r === 7 || r===10 ) input.classList.add('row-border');
 
@@ -197,7 +197,6 @@ let startTime = 0;
             input.readOnly = true;
             input.classList.add('prefilled');
           } else {
-            input.readOnly = false;
             input.classList.add('user-input');
             input.addEventListener('input', (e) => handleInput(e, r, c));
           }
@@ -208,38 +207,19 @@ let startTime = 0;
 
     // 5. Validate user entries against the solved board
     function handleInput(e, row, col) {
-    const val = e.target.value.trim();
-
-    console.log("Entered:", val);
-    console.log("Expected:", solution[row][col]);
-
-    if (val === '') {
-        e.target.classList.remove('invalid');
-        return;
-    }
-
-    const num = Number(val);
-
-    if (!Number.isInteger(num) || num < 1 || num > 16) {
+      const val = e.target.value;
+      if (!/^[1-16]$/.test(val)) {
         e.target.value = '';
         e.target.classList.remove('invalid');
         return;
-    }
+      }
 
-    if (num !== solution[row][col]) {
+      if (parseInt(val, 10) !== solution[row][col]) {
         e.target.classList.add('invalid');
-    } else {
+      } else {
         e.target.classList.remove('invalid');
+      }
     }
-}
-
-    // Compare with the solution
-    if (num !== solution[row][col]) {
-        e.target.classList.add('invalid');
-    } else {
-        e.target.classList.remove('invalid');
-    }
-}
 
     function solveCurrentBoard() {
       const cells = document.querySelectorAll('.cell');
