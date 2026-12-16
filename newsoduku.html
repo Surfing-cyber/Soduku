@@ -198,7 +198,9 @@ let startTime = 0;
             input.classList.add('prefilled');
           } else {
             input.classList.add('user-input');
-            input.addEventListener('input', (e) => handleInput(e, r, c));
+input.addEventListener('input', (e) => {
+    console.log("You typed:", e.target.value);
+});
           }
           boardElement.appendChild(input);
         }
