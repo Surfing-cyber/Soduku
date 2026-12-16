@@ -197,8 +197,9 @@ let startTime = 0;
             input.readOnly = true;
             input.classList.add('prefilled');
           } else {
+            input.readOnly = false;
             input.classList.add('user-input');
-input.addEventListener('input', (e) => handleInput(e, r, c));
+            input.addEventListener('input', (e) => handleInput(e, r, c));
           }
           boardElement.appendChild(input);
         }
