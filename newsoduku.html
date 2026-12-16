@@ -163,7 +163,7 @@ let startTime = 0;
     }
 
     // 3. Generate a new puzzle by filling a board and removing cells
-    function generatePuzzle(emptyCells = 80) {
+    function generatePuzzle(emptyCells = 140) {
       let fullBoard = Array.from({ length: 16 }, () => Array(16).fill(0));
       solve(fullBoard, true);
       solution = fullBoard.map(row => [...row]);
@@ -247,7 +247,7 @@ let startTime = 0;
     function newGame() {
       stop();
       reset();
-      puzzle = generatePuzzle(80); // Adjust number of empty cells for difficulty
+      puzzle = generatePuzzle(140); // Adjust number of empty cells for difficulty
       renderBoard();
       start();
     }
