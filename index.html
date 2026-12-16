@@ -59,7 +59,8 @@ button:hover { background: #444; }
 <h1>Sudoku</h1>
 <div id="board"></div>
 <div class="controls">
-<button onclick="newGame()">New Puzzle</button>
+<button onclick="newGameEasy()">New Puzzle easy</button>
+<button onclick="newGameHard()">New Puzzle hard</button>
 <button onclick="solveCurrentBoard()">Solve</button>
 </div>
 
@@ -104,7 +105,12 @@ return true;
 }
 
 // 3. Generate a playable puzzle by removing numbers from a solved board
-function generatePuzzle(emptyCells = 40) {
+function generatePuzzleEasy(emptyCells = 40) {
+const fullBoard = Array.from({ length: 9 }, () => Array(9).fill(0));
+solve(fullBoard);
+solution = fullBoard.map(row => [...row]);
+
+function generatePuzzleHard(emptyCells = 50) {
 const fullBoard = Array.from({ length: 9 }, () => Array(9).fill(0));
 solve(fullBoard);
 solution = fullBoard.map(row => [...row]);
@@ -175,8 +181,13 @@ puzzle = solution.map(row => [...row]);
 renderBoard();
 }
 
-function newGame() {
+function newGameEasy() {
 puzzle = generatePuzzle(40); // Change 40 to adjust difficulty
+renderBoard();
+}
+
+function newGameHard() {
+puzzle = generatePuzzle(50); // Change 40 to adjust difficulty
 renderBoard();
 }
 
