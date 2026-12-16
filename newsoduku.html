@@ -188,7 +188,7 @@ let startTime = 0;
         for (let c = 0; c < 16; c++) {
           const input = document.createElement('input');
           input.type = 'text';
-          input.maxLength = 1;
+          input.maxLength = 2;
           input.classList.add('cell');
           if (r === 3 || r === 7 || r===10 ) input.classList.add('row-border');
 
@@ -208,7 +208,7 @@ let startTime = 0;
     // 5. Validate user entries against the solved board
     function handleInput(e, row, col) {
       const val = e.target.value;
-      if (!/^[1-16]$/.test(val)) {
+      if (!/^(?:[1-9]|1[0-6])$/.test(val)) {
         e.target.value = '';
         e.target.classList.remove('invalid');
         return;
