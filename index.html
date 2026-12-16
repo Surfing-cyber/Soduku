@@ -73,12 +73,14 @@
 
   <h1>Sudoku Hard</h1>
   <h2 id="clock"></h2>
+  <h1 id="display">00:00:00</h1>
 
   <div id="board"></div>
 
   <div class="controls">
     <button onclick="newGame()">New Puzzle</button>
     <button onclick="solveCurrentBoard()">Solve</button>
+
   </div>
 
   <script>
@@ -94,6 +96,42 @@
     updateClock(); // Run immediately so there is no 1-second delay on load
     setInterval(updateClock, 1000); // Update every 1,000 milliseconds (1 second)
 
+
+let startTime = 0;
+    let elapsedTime = 0;
+    let timerInterval = null;
+
+    function formatTime(ms) {
+      const totalSeconds = Math.floor(ms / 1000);
+      const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      const seconds = String(totalSeconds % 60).padStart(2, '0');
+      return `${hours}:${minutes}:${seconds}`;
+    }
+
+    function start() {
+      if (timerInterval) return; // Prevent multiple intervals running at once
+      startTime = Date.now() - elapsedTime;
+      timerInterval = setInterval(() => {
+        elapsedTime = Date.now() - startTime;
+        document.getElementById("display").textContent = formatTime(elapsedTime);
+      }, 100);
+    }
+
+    function stop() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function reset() {
+      stop();
+      elapsedTime = 0;
+      document.getElementById("display").textContent = "00:00:00";
+    }
+  
+
+
+    
     // 1. Check if placing num at board[row][col] follows Sudoku rules
     function isValid(board, row, col, num) {
       for (let i = 0; i < 9; i++) {
@@ -202,8 +240,11 @@
     }
 
     function newGame() {
+      stop();
+      reset();
       puzzle = generatePuzzle(53); // Adjust number of empty cells for difficulty
       renderBoard();
+      start();
     }
 
     newGame();
