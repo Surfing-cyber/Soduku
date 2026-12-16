@@ -208,23 +208,30 @@ let startTime = 0;
 
     // 5. Validate user entries against the solved board
     function handleInput(e, row, col) {
-    const val = e.target.value;
+    const val = e.target.value.trim();
 
-    // Allow an empty cell
+    console.log("Entered:", val);
+    console.log("Expected:", solution[row][col]);
+
     if (val === '') {
         e.target.classList.remove('invalid');
         return;
     }
 
-    // Convert input to a number
     const num = Number(val);
 
-    // Check that the input is between 1 and 16
     if (!Number.isInteger(num) || num < 1 || num > 16) {
         e.target.value = '';
         e.target.classList.remove('invalid');
         return;
     }
+
+    if (num !== solution[row][col]) {
+        e.target.classList.add('invalid');
+    } else {
+        e.target.classList.remove('invalid');
+    }
+}
 
     // Compare with the solution
     if (num !== solution[row][col]) {
